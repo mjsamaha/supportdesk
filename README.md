@@ -28,6 +28,14 @@ supportdesk-root/
 └── README.md
 ```
 
+## Git Commit Conventions
+
+**Per User Story**: `SUP # | Issue Title`
+
+**Unrelated (chores, bugs, hotfix)**: `(chore): fixed this` or `(bug): fixed nav`
+
+
+
 ## Getting Started
 
 **Prerequisites:** Java 21, Docker Desktop
