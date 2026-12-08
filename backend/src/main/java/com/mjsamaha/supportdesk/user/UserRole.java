@@ -1,17 +1,21 @@
 package com.mjsamaha.supportdesk.user;
 
 /**
- * UserRole represents the different roles a user can have within the support
- * desk system.
+ * Roles a user can hold in SupportDesk.
+ * <p>
+ * The role determines which portal a user sees and which API routes they can
+ * call. New users default to {@link #USER}; {@link #OPERATOR} is granted
+ * explicitly.
  */
 public enum UserRole {
 
-	// Represents a user who can create and manage their own tickets, but does not
-	// have administrative privileges.
+	/** A requester who submits tickets and views only their own. */
 	USER,
 
-	// Represents a user who can manage tickets, assign them to other users, and has
-	// some administrative privileges.
+	/**
+	 * Support staff who view all tickets, assign tickets to themselves, update
+	 * status, comment and provide resolutions.
+	 */
 	OPERATOR
 
 }

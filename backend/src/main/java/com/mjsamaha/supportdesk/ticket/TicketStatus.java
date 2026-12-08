@@ -1,29 +1,37 @@
 package com.mjsamaha.supportdesk.ticket;
 
 /**
- * TicketStatus represents the different states a ticket can be in within the
- * support desk system.
+ * Lifecycle states of a support ticket.
+ * <p>
+ * A ticket moves forward one state at a time:
+ * {@code OPEN -> IN_PROGRESS -> RESOLVED -> CLOSED}.
+ * See {@link #canMoveTo(TicketStatus)}.
  */
 public enum TicketStatus {
 
-	// Represents a ticket that has been created but not yet addressed.
-
+	/** Created and waiting for an operator. */
 	OPEN,
-	// Represents a ticket that is currently being worked on by an operator.
 
+	/** Assigned and being worked on by an operator. */
 	IN_PROGRESS,
-	// Represents a ticket that has been resolved but not yet closed.
 
+	/** A resolution has been provided; awaiting closure. */
 	RESOLVED,
-	// Represents a ticket that has been closed and is no longer active.
+
+	/** Finished; no further changes or comments are allowed. */
 	CLOSED;
 
 	/**
-	 * Determines if the current ticket status can transition to the specified next
-	 * status.
-	 * 
-	 * @param next
-	 * @return
+	 * Tells whether a ticket in this status may move to the given status.
+	 * <p>
+	 * Only the immediately following status is allowed, so skipping states,
+	 * moving backward, or staying in the same state all return {@code false}.
+	 *
+	 * @implNote Relies on declaration order. Reordering or inserting constants
+	 *           changes which transitions are valid.
+	 *
+	 * @param next the status being requested, must not be {@code null}
+	 * @return {@code true} if {@code next} directly follows this status
 	 */
 	public boolean canMoveTo(TicketStatus next) {
 		return next.ordinal() == this.ordinal() + 1;
