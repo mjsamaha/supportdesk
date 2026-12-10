@@ -25,7 +25,7 @@ import jakarta.persistence.UniqueConstraint;
 @Entity
 @Table(name = "users", uniqueConstraints = @UniqueConstraint(name = "uq_users_provider_subject", columnNames = {
 		"provider", "provider_subject" }))
-class User {
+public class User {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
