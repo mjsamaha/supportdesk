@@ -6,6 +6,8 @@ package com.mjsamaha.supportdesk.ticket;
  * A ticket moves forward one state at a time:
  * {@code OPEN -> IN_PROGRESS -> RESOLVED -> CLOSED}.
  * See {@link #canMoveTo(TicketStatus)}.
+ * @author mjsamaha
+ * @version 1.0
  */
 public enum TicketStatus {
 
