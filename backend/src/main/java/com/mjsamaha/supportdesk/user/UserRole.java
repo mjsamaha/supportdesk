@@ -6,6 +6,8 @@ package com.mjsamaha.supportdesk.user;
  * The role determines which portal a user sees and which API routes they can
  * call. New users default to {@link #USER}; {@link #OPERATOR} is granted
  * explicitly.
+ * @author mjsamaha
+ * @version 1.0
  */
 public enum UserRole {
 

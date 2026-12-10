@@ -4,6 +4,8 @@ A lightweight help desk ticketing system with two role-based portals: a self-ser
 
 > **Status:** MVP in progress. The backend skeleton is up; features are being built milestone by milestone.
 
+---
+
 ## Tech Stack
 
 - **Backend:** Java 21, Spring Boot, Spring Data JPA, Flyway, Spring Security (OAuth2/OIDC)
@@ -62,6 +64,26 @@ The API runs at `http://localhost:8080`. Swagger UI is at `/swagger-ui.html`.
 cd backend
 .\mvnw clean verify
 ```
+
+## Database
+
+PostgreSQL runs in Docker and is exposed on `localhost:5432`. Credentials and the database name come from `.env`.
+
+| Item | Value |
+|---|---|
+| Host port | `5432` (maps to container `5432`) |
+| Volume | `pgdata` (persists across restarts) |
+
+Useful commands:
+
+```powershell
+docker compose up -d      # start
+docker compose stop       # stop, keep data
+docker compose down       # remove container, keep data
+docker compose down -v    # remove container AND data
+```
+
+If port 5432 is already in use, change the left side of the mapping in `docker-compose.yml` (for example `"5433:5432"`) and update `DB_URL` in `.env` to match.
 
 The database container must be running for the tests to pass.
 
