@@ -21,6 +21,8 @@ import jakarta.persistence.Table;
  * <p>
  * Create comments through {@link Ticket#addComment(Comment)} so the ticket
  * link is set.
+ * @author mjsamaha
+ * @version 1.0
  */
 @Entity
 @Table(name = "comments")
